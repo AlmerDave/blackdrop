@@ -1,0 +1,28 @@
+{
+  "defaults": {
+    "version": 1,
+    "body": { "locked": false },
+    "touch": { "island": true, "fade": true, "floats": true, "double": "search", "hold": "screenshot" },
+    "life": {
+      "lively": "normal",
+      "eatCursor": true,
+      "climb": true,
+      "acts": {
+        "shake": true, "snack": true, "split": true, "nap": true, "mimic": true, "frog": true,
+        "bounce": true, "peek": true, "burp": true, "roll": true, "coil": true, "chase": true, "drip": true
+      }
+    },
+    "voice": { "talks": true, "often": "normal", "volume": "full" },
+    "music": { "bass": "full" },
+    "system": { "startWithWindows": false, "pauseFullscreen": true, "reducedMotion": "system" }
+  },
+  "choices": {
+    "touch.double": ["search", "screenshot", "apps"],
+    "touch.hold": ["screenshot", "desktop", "lock"],
+    "life.lively": ["calm", "normal", "lively"],
+    "voice.often": ["rarely", "normal", "often"],
+    "voice.volume": ["soft", "medium", "full"],
+    "music.bass": ["off", "soft", "full"],
+    "system.reducedMotion": ["system", "on", "off"]
+  }
+}

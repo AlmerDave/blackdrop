@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blackdrop preview</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    background: #1b1d24 url(/wallpaper) center / cover no-repeat;
+    font: 12px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: #e9ecf4;
+  }
+  /* The widget window: 600x540, transparent, exactly like the real one. */
+  #widget { position: absolute; width: 600px; height: 540px; border: 0; background: transparent; }
+  #widget.frame { outline: 1px dashed rgba(255,255,255,0.35); }
+  #widget.above { z-index: 3; }
+  #controls { position: absolute; z-index: 4; width: 420px; height: 640px; border: 0; background: transparent; }
+  /* The screen's own things: a maximized app, which covers the desktop's widget, and the taskbar. */
+  #app { position: absolute; z-index: 2; inset: 0 0 48px; display: none; background: #fff; color: #333; }
+  body.app #app { display: block; }
+  #app .tabs { display: flex; gap: 4px; height: 38px; padding: 6px 0 0 8px; box-sizing: border-box; background: #dcdce4; }
+  #app .tabs button { flex: 0 1 190px; border: 0; border-radius: 8px 8px 0 0; font: inherit; text-align: left; padding: 0 12px; background: #cdcdd8; }
+  #app .tabs button.on { background: #fff; }
+  #app .win { margin-left: auto; padding: 4px 14px; font-size: 14px; letter-spacing: 16px; }
+  #app .bar { height: 34px; border-bottom: 1px solid #e4e4ec; } #app .bar i { display: block; height: 22px; margin: 0 60px 0 14px; border-radius: 11px; background: #ececf2; position: relative; top: 6px; }
+  #app .page { padding: 34px 60px; } #app .page i { display: block; height: 9px; margin-bottom: 14px; border-radius: 4px; background: #d9d9e2; }
+  #app .page i:first-child { width: 40%; height: 18px; background: #a9a9b8; }
+  .w { position: absolute; border-radius: 9px; background: #f7f7fb; color: #333; box-shadow: 0 8px 30px rgba(0,0,0,0.45); overflow: hidden; }
+  .w header { display: flex; align-items: center; height: 34px; padding-left: 14px; background: #e6e6ef; cursor: default; touch-action: none; user-select: none; }
+  .w header button { margin-left: auto; width: 44px; height: 34px; border: 0; background: none; font: inherit; } .w header button:hover { background: #d33; color: #fff; }
+  .w p { margin: 18px 22px; }
+  #taskbar { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 48px; background: #e9edf5; display: flex; gap: 14px; align-items: center; justify-content: center; }
+  #taskbar i { width: 22px; height: 22px; border-radius: 5px; background: #9fb2d4; }
+  #panel {
+    position: fixed; z-index: 5; left: 12px; bottom: 60px; display: flex; flex-direction: column; gap: 8px;
+    padding: 10px 12px; border-radius: 12px; background: rgba(12,13,18,0.78); backdrop-filter: blur(10px);
+    max-width: calc(100vw - 48px);
+  }
+  #panel .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  #panel b { font-weight: 600; color: #9aa3b8; margin-right: 4px; }
+  #panel button {
+    border: 0; border-radius: 8px; padding: 4px 9px; font: inherit; color: inherit; cursor: pointer;
+    background: rgba(255,255,255,0.09);
+  }
+  #panel select { max-width: 260px; font: inherit; }
+  #panel button:hover { background: rgba(255,255,255,0.18); }
+  #status { color: #b9c0d0; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<iframe id="widget" src="/app/index.html" title="Blackdrop widget" allowtransparency="true"></iframe>
+<iframe id="controls" title="Blackdrop control panel" allowtransparency="true" hidden></iframe>
+<div id="app">
+  <div class="tabs"><button data-tab class="on">Inbox</button><button data-tab>Report draft</button><button data-tab>Music</button><button data-tab>News</button><span class="win">&#8211;&#9633;&#10005;</span></div>
+  <div class="bar"><i></i></div>
+  <div class="page"><i></i><i></i><i></i><i style="width:80%"></i><i></i><i style="width:92%"></i><i></i><i style="width:60%"></i></div>
+</div>
+<div id="windows">
+  <section class="w" data-id="11" style="left:52%;top:46%;width:560px;height:330px;z-index:2"><header>Notes<button aria-label="Close">&#10005;</button></header><p>Buy milk. Call the bank. Finish the report.</p></section>
+  <section class="w" data-id="12" style="left:6%;top:38%;width:600px;height:300px;z-index:1"><header>Photos<button aria-label="Close">&#10005;</button></header><p>214 pictures from the summer.</p></section>
+</div>
+<div id="taskbar"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="panel">
+  <div class="row"><b>Form</b>
+    <button data-go="ball">Ball</button><button data-go="menu">Menu</button>
+    <button data-go="music">Music</button><button data-go="clock">Clock</button><button data-go="search">Search</button>
+  </div>
+  <div class="row"><b>Ball</b>
+    <button data-ev="split">Split</button>
+    <button data-ev="shake">Shake</button><button data-ev="nap">Nap</button><button data-ev="snack">Snack</button>
+    <button data-ev="chase">Chase</button><button data-ev="drip">Drip</button><button data-ev="bounce">Bounce</button>
+    <button data-ev="peek">Peek</button><button data-ev="burp">Burp</button><button data-ev="roll">Roll</button><button data-ev="coil">Coil</button>
+  </div>
+  <div class="row"><b>Mimic</b>
+    <button data-ev="mimic" data-icon="0">Bin</button><button data-ev="mimic" data-icon="1">Folder</button>
+    <button data-ev="mimic" data-icon="2">Doc</button><button data-ev="mimic" data-icon="3">PC</button>
+    <button data-ev="mimic" data-icon="4">Gear</button>
+    <button data-ev="frog">Frog</button>
+  </div>
+  <div class="row"><b>Voice</b>
+    <select id="line" aria-label="Line"></select>
+    <button data-voice="say">Say it</button><button data-voice="next">Next line</button><button data-act="first">Just opened</button>
+  </div>
+  <div class="row"><b>Pet</b>
+    <button data-act="climb">Climb a window / come down</button><button data-act="windows">Close both windows / open them</button>
+  </div>
+  <div class="row"><b>Where you are</b>
+    <button data-act="app">Open an app / close it</button><button data-act="desktop">Desktop (Win+D)</button>
+  </div>
+  <div class="row"><b>Edge</b>
+    <button data-edge="top">Top</button><button data-edge="bottom">Taskbar</button><button data-edge="left">Left</button><button data-edge="right">Right</button>
+    <button data-act="undock">Take off</button>
+  </div>
+  <div class="row"><b>Track</b>
+    <button data-stub="toggle">Play/pause</button><button data-stub="next">Next</button>
+    <button data-stub="none">Nothing playing</button><button data-stub="long">Long title</button>
+    <button data-stub="bands">Audio on/off</button>
+  </div>
+  <div class="row"><b>Update</b>
+    <button data-stub="update">A new version</button><button data-stub="update-bad">One that goes wrong</button>
+  </div>
+  <div class="row"><b>App</b>
+    <button data-act="controls">Control panel</button><button data-stub="broken">Settings file: wrong / broken / fixed</button>
+    <button data-stub="summon">Alt+Space</button><button data-stub="busy">Fullscreen app</button><button data-stub="unseen">Out of sight / back</button><button data-act="center">Re-center</button>
+    <button data-act="frame">Show window edge</button><button data-act="reload">Reload widget</button>
+  </div>
+  <div id="status">loading</div>
+</div>
+<script src="/preview/shell.js"></script>
+</body>
+</html>

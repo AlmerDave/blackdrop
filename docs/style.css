@@ -1,0 +1,137 @@
+/* The download page. goo.js draws the goo; every .spot is a place it goes to, at the size it takes there.
+   --p runs from 0 to 1 while you scroll through a section, so a spot can grow, rise or turn with it. */
+@font-face { font-family: Unbounded; src: url(assets/unbounded.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: Fredericka; src: url(assets/fredericka.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --ink: #0b0714;
+  --chalk: #f1eef6;
+  --deep: #040307;    /* the same black as the flood in goo.js */
+  --desktop: #119a96; /* the empty Windows desktop of 1995 */
+  --lava: #ff5b1f;
+  --lcd: #aab89c;     /* the display of a digital watch */
+  --marker: #ffdf3d;  /* the pen you mark found words with */
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  --side: clamp(20px, 4.5vw, 80px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; background: #cfcbd8; -webkit-text-size-adjust: 100%; }
+/* Facts are in plain Arial, the name and headings in Unbounded, and what the goo says in chalk. */
+body { font: 400 clamp(17px, 1.3vw, 22px)/1.5 Arial, Helvetica, sans-serif; color: var(--ink); overflow-x: clip; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+h1, h2 { font-family: Unbounded, Arial, sans-serif; font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
+p { max-width: 34em; text-wrap: pretty; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+.touch { display: none; }
+@media (pointer: coarse) { .fine { display: none; } .touch { display: inline; } }
+.eaten, .eaten * { cursor: none !important; }
+
+/* Back to front: the place, the coloured sections, the goo, the words. In .under the goo is in front of the words. */
+#place { position: fixed; inset: 0; background: #cfcbd8; }
+#place video { width: 100%; height: 100%; object-fit: cover; object-position: 40% 100%; display: block; }
+#goo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+main { position: relative; }
+section { position: relative; --p: 0.5; }
+.pin { display: flow-root; position: sticky; top: 0; z-index: 3; height: 100svh; min-height: 520px; overflow: clip; padding: 0 var(--side); }
+.under .pin { z-index: 1; }
+.spot { display: block; position: absolute; }
+.knock b { font-weight: inherit; display: inline-block; }
+.knock span { display: inline-block; white-space: nowrap; }
+.said { font: 400 clamp(26px, 2.7vw, 46px)/1.15 Fredericka, serif; min-height: 2.4em; }
+
+header { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; justify-content: flex-end; align-items: center; padding: 20px var(--side); font-size: 16px; transition: color 300ms ease; }
+.skip { position: absolute; left: var(--side); transform: translateY(-300%); }
+.skip:focus { transform: none; }
+.get, .big, button { font: 700 1em Arial, Helvetica, sans-serif; border: 0; cursor: pointer; text-decoration: none; display: inline-block; transition: transform 160ms var(--out); }
+.get { background: var(--ink); color: var(--chalk); padding: 0.65em 1.1em; border-radius: 0.5em 1.4em 1.3em 1.2em; }
+button { background: none; color: inherit; padding: 0.3em 0; border-bottom: 3px solid; }
+.big { background: var(--chalk); color: var(--ink); font-size: clamp(21px, 2vw, 34px); padding: 0.95em 1.5em 1em; border-radius: 0.7em 1.9em 1.7em 2em; }
+.get:active, .big:active, button:active { transform: scale(0.97); }
+.deepest header { color: var(--chalk); }
+.deepest .get { background: var(--chalk); color: var(--ink); }
+
+/* The name stands on the stone. The o of "drop" is a hole, and the goo lives in it. */
+.hero { min-height: 100svh; display: grid; grid-template: 1fr auto / 1fr auto; align-items: end; gap: 0 40px; padding: 90px var(--side) 7svh; }
+.lead { font-size: clamp(22px, 2.35vw, 40px); line-height: 1.2; max-width: 15em; position: relative; z-index: 3; }
+.hint { position: relative; z-index: 3; margin-right: 11vw; }
+.word { grid-column: 1 / -1; z-index: 1; display: flex; justify-content: space-between; margin: 0.1em -0.045em 0; font-size: 14.55vw; line-height: 1.02; user-select: none; -webkit-user-select: none; }
+.line { display: flex; }
+.word b { font-weight: inherit; display: block; }
+.word .spot { position: static; align-self: flex-end; width: 0.76em; height: 0.76em; margin: 0 0.03em 0.165em 0.04em; }
+
+.watch { height: 210svh; background: var(--desktop); }
+.watch h2 { font-size: min(8.6vw, 17svh); max-width: 7em; margin-top: 15svh; }
+.watch .text { position: absolute; left: var(--side); bottom: 7svh; width: min(34vw, 27em); }
+.watch button { margin: 1em 0 0.7em; }
+.watch .spot { --s: min(calc((54 + 64 * var(--p)) * 1svh), 71vw); width: var(--s); height: var(--s); left: calc(77vw - var(--s) / 2); top: calc((50 + 16 * var(--p)) * 1svh - var(--s) / 2); }
+
+.play { height: 190svh; background: var(--lava); }
+.play h2 { font-size: min(5.1vw, 10svh); max-width: 13.5em; margin-top: 13svh; }
+.play p { margin-top: 1.3em; }
+.play .spot { width: 88vw; height: 46svh; left: 6vw; bottom: calc((-30 + 32 * var(--p)) * 1svh); }
+
+.time { height: 190svh; background: var(--lcd); }
+.time .pin { display: grid; grid-template-columns: auto minmax(0, 27em); justify-content: space-between; align-items: end; gap: 40px; padding-bottom: 6svh; }
+.time .spot { --w: min(92vw, 152svh); width: var(--w); height: calc(var(--w) / 2.58); left: calc(50vw - var(--w) / 2); top: 15svh; }
+.time h2 { font-size: min(4.2vw, 8svh); }
+
+.find { height: 170svh; background: var(--marker); }
+.find h2 { font-size: min(6.6vw, 13svh); margin-top: 14svh; }
+.find .spot { width: 90vw; left: 5vw; height: 21svh; top: 39svh; }
+.find input { width: 100%; height: 100%; border: 0; outline: 0; background: none; color: var(--chalk); caret-color: #a583ff; padding: 0 5vw 0.12em 25svh; font: 700 min(5.6vw, 9svh) Unbounded, sans-serif; letter-spacing: -0.04em; }
+.find input::placeholder { color: #8d8799; opacity: 1; }
+.find .text { position: absolute; right: var(--side); bottom: 7svh; width: min(46vw, 31em); }
+.find .said { min-height: 1.2em; margin-top: 0.5em; }
+
+.film { height: 160svh; }
+.film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film .text { position: absolute; left: var(--side); top: 15svh; width: min(40vw, 30em); }
+.film h2 { font-size: min(3.7vw, 7.4svh); line-height: 1.04; }
+.film p { margin-top: 1.1em; }
+.film .spot { width: 54px; height: 54px; right: var(--side); bottom: 6svh; }
+
+/* The flood: the puddles have grown, and the download is inside. Its face dives in with you and pushes out of the black. */
+.dive { padding-top: 20svh; }
+.end .spot { --in: min(var(--p) * 2.2, 1); --s: calc((31 + 21 * var(--in)) * 1svh); top: calc((20 + 60 * var(--in)) * 1svh); left: calc(50vw - var(--s) / 2 + var(--in) * 25vw); width: var(--s); height: var(--s); }
+.deep { position: relative; z-index: 3; color: var(--chalk); padding: 0 var(--side); }
+.dive .deep { margin-top: 42svh; padding-top: 25svh; padding-bottom: 14svh; }
+.deep h2 { font-size: min(13vw, 30svh); max-width: 4em; margin: 0 0 0.3em -0.05em; }
+#meta { margin-top: 1.1em; }
+.how { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 5svh 8vw; padding-top: 13svh; padding-bottom: 34px; }
+ol { padding: 0 0 0 1.5em; }
+li { padding-left: 0.3em; } li + li { margin-top: 1.1em; } li::marker { font-weight: 700; }
+em { font-style: normal; font-weight: 700; }
+footer { grid-column: 1 / -1; font-size: 15px; color: #a7a1b4; margin-top: 6svh; }
+
+/* No WebGL: the page still has its drop, and still ends in black. */
+.no-goo .end { background: linear-gradient(transparent 62svh, var(--deep) 62svh); }
+.no-goo .spot { border-radius: 9in; background: radial-gradient(circle at 34% 24%, #fff 0 3%, #57506e 9%, var(--ink) 34%); }
+.no-goo .play .spot, .no-goo .find .spot { background: var(--ink); }
+.no-goo .time .spot { display: none; }
+
+@media (max-width: 820px) {
+  .word { flex-direction: column; font-size: 24.4vw; line-height: 0.9; }
+  .hero { grid-template: auto 1fr auto / 1fr; gap: 14px; padding-top: 96px; align-items: start; }
+  .hint { margin-right: 0; }
+  .watch h2 { font-size: 14.2vw; margin-top: 13svh; }
+  .watch .spot { --s: min(calc((54 + 46 * var(--p)) * 1vw), 33svh); left: calc(58vw - var(--s) / 2); top: calc(50svh - var(--s) / 2); }
+  .said { min-height: 1.2em; }
+  .watch .text, .find .text { width: auto; right: var(--side); left: var(--side); bottom: 4svh; }
+  .play h2 { font-size: 9.6vw; }
+  .play .spot { height: 34svh; }
+  .time .pin { grid-template-columns: minmax(0, 1fr); align-content: end; gap: 18px; }
+  .time .spot { --w: 96vw; top: 34svh; }
+  .time h2 { font-size: 11vw; }
+  .find h2 { font-size: 13vw; }
+  .find .spot { width: 94vw; left: 3vw; height: 92px; top: 46svh; }
+  .find input { font-size: 6.4vw; padding-left: 104px; }
+  .film video { inset: auto 0 0; height: 62svh; object-position: 88% 50%; -webkit-mask-image: linear-gradient(transparent, #000 24%); mask-image: linear-gradient(transparent, #000 24%); }
+  .film .text { width: auto; right: var(--side); top: 11svh; }
+  .film h2 { font-size: 8vw; }
+  .how { grid-template-columns: minmax(0, 1fr); }
+  .end .spot { --s: calc((25 + 6 * var(--in)) * 1svh); top: calc((22 + 48 * var(--in)) * 1svh); left: calc(50vw - var(--s) / 2 + var(--in) * 14vw); }
+  .dive .deep { padding-top: 44svh; }
+  .deep h2 { font-size: 17.5vw; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

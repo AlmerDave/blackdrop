@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackdrop, a drop of black goo that lives on your desktop</title>
+<meta name="description" content="Blackdrop is a drop of black goo for Windows 11. It turns into your Spotify player, your clock and your search bar, and it talks.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="theme-color" content="#cfcbd8">
+<meta property="og:title" content="Blackdrop">
+<meta property="og:description" content="A drop of black goo that lives on your Windows desktop.">
+<meta property="og:image" content="https://almerdave.github.io/blackdrop/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="place" aria-hidden="true"><video muted loop playsinline preload="auto" poster="assets/place.webp"><source src="assets/place.mp4" type="video/mp4"></video></div>
+<canvas id="goo" aria-hidden="true"></canvas>
+
+<header>
+  <a class="skip" href="#download">Skip to the download</a>
+  <a class="get" href="#download">Download</a>
+</header>
+
+<main>
+  <section class="hero" data-form="ball" data-light="#d9d2f2" data-rim="#5a2bff">
+    <p class="lead">A drop of black goo that lives on your Windows desktop.</p>
+    <p class="hint"><span class="fine">Go on, grab it.</span><span class="touch">Go on, poke it.</span></p>
+    <h1 class="word" aria-label="Blackdrop"><span class="line" aria-hidden="true"><b>b</b><b>l</b><b>a</b><b>c</b><b>k</b></span><span class="line" aria-hidden="true"><b>d</b><b>r</b><i class="spot"></i><b>p</b></span></h1>
+  </section>
+
+  <section class="watch under" data-form="ball" data-light="#36c9c2" data-rim="#6a3dff">
+    <div class="pin">
+      <h2 class="knock">It watches you work.</h2>
+      <div class="text">
+        <p>It follows your cursor, dozes off when nothing happens, climbs your windows and has an opinion on all of it. 283 of them are recorded so far.</p>
+        <button id="talk" type="button">Make it say something</button>
+        <p class="said" id="said" role="status"></p>
+      </div>
+      <i class="spot"></i>
+    </div>
+  </section>
+
+  <section class="play" data-form="music" data-light="#ff8a4a" data-rim="#ff4a10">
+    <div class="pin">
+      <h2 class="knock">Press play in Spotify and it becomes the player.</h2>
+      <p>Cover, title, play and skip, and a surface that boils to whatever comes out of your speakers.<span class="fine"> Run your cursor along it.</span></p>
+      <i class="spot"></i>
+    </div>
+  </section>
+
+  <section class="time" data-form="clock" data-light="#cfdcc0" data-rim="#6a3dff">
+    <div class="pin">
+      <i class="spot"></i>
+      <h2 class="knock">It ate the clock.</h2>
+      <p>So this is your real time, <time id="now">right now</time>, in goo.<span class="fine"> Rest your cursor on it for a few seconds and it eats that as well.</span></p>
+    </div>
+  </section>
+
+  <section class="find" data-form="search" data-light="#fff2a0" data-rim="#7a4dff">
+    <div class="pin">
+      <h2 class="knock">Alt, Space, type, gone.</h2>
+      <form class="spot" id="feed"><label class="sr" for="q">Feed it a word</label><input id="q" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="feed it a word"></form>
+      <div class="text">
+        <p>In the app those two keys open it over anything. A few letters and Enter start the program or Windows setting you meant.</p>
+        <p class="said" id="ate" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="film under" data-form="ball" data-light="#d9d2f2" data-rim="#5a2bff">
+    <div class="pin">
+      <video id="film" muted loop playsinline preload="none" poster="assets/film.webp" aria-label="Blackdrop on a desktop: the ball opens, turns into the Spotify player, then into the clock"><source src="assets/film.mp4" type="video/mp4"></video>
+      <div class="text">
+        <h2>On a desktop it looks like this.</h2>
+        <p>There is no account, and nothing you do leaves your PC. Now and then it looks on GitHub for a newer version of itself, and asks you before it eats it.</p>
+      </div>
+      <i class="spot"></i>
+    </div>
+  </section>
+
+  <section class="end" id="download" data-form="ball" data-light="#d9d2f2" data-rim="#5a2bff">
+    <div class="dive">
+      <i class="spot"></i>
+      <div class="deep">
+        <h2>Let it in.</h2>
+        <a class="big" id="get" href="https://github.com/AlmerDave/blackdrop/releases/latest/download/Blackdrop-setup.exe">Download for Windows</a>
+        <p id="meta">Free, 14 MB, for Windows 11.</p>
+      </div>
+    </div>
+    <div class="deep how">
+      <ol>
+        <li><strong>Open the file.</strong> There is nothing to click through.</li>
+        <li><strong>If Windows stops it,</strong> choose <em>More info</em>, then <em>Run anyway</em>. It does that with every program it has not met yet.</li>
+        <li><strong>Turn your sound on and wait a minute.</strong> The goo is slow the first time. Then it introduces itself.</li>
+      </ol>
+      <p>Click it for music, clock and search, and drag it wherever you like. To close it, right-click its icon next to the Windows clock. To get rid of it for good, uninstall it like any other app.</p>
+      <footer>Made by AlmerDave. The stone place behind it was made with Gemini.</footer>
+    </div>
+  </section>
+</main>
+<script src="goo.js"></script>
+</body>
+</html>

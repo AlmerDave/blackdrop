@@ -1,0 +1,10 @@
+{
+  "identifier": "controls",
+  "description": "What the control panel may ask its window to do: close, and be dragged by its title.",
+  "windows": ["controls"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging"
+  ]
+}
