@@ -25,7 +25,7 @@ try {
 $out = "$PSScriptRoot\target\release\bundle\nsis"
 $built = "Blackdrop_${version}_x64-setup.exe"
 $name = 'Blackdrop-setup.exe'
-Copy-Item -LiteralPath "$out\$built" "$out\$name" -Force -ErrorAction Stop
+Move-Item -LiteralPath "$out\$built" "$out\$name" -Force -ErrorAction Stop
 $latest = [ordered]@{
     version = $version
     platforms = [ordered]@{
@@ -36,4 +36,5 @@ $latest = [ordered]@{
     }
 }
 [IO.File]::WriteAllText("$out\latest.json", ($latest | ConvertTo-Json -Depth 4)) # without a BOM: the updater would not read it
+Remove-Item -LiteralPath "$out\$built.sig" # it is in latest.json: only what has to be uploaded stays
 Write-Host "Release $version is in ${out}: upload $name and latest.json as v$version"

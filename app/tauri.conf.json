@@ -19,6 +19,6 @@
     "windows": { "nsis": { "installMode": "currentUser", "installerIcon": "icons/icon.ico", "installerHooks": "installer.nsh" } }
   },
   "plugins": {
-    "updater": { "endpoints": [], "pubkey": "", "requireSignedVersion": true, "windows": { "installMode": "quiet" } }
+    "updater": { "endpoints": ["https://github.com/AlmerDave/blackdrop/releases/latest/download/latest.json"], "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQ4ODQ4NzBGOUJGQzBEMkMKUldRc0RmeWJENGVFU0xoNDM1UytQKzNnUFhwVVpEWC83TFFzMGEyMTBibEtEd0pLUlVFRUVIejIK", "requireSignedVersion": true, "windows": { "installMode": "quiet" } }
   }
 }
